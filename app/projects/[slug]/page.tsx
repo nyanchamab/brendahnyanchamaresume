@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { assetUrl } from "@/data/site";
 import { getProjectBySlug, getProjectSlugs } from "@/lib/projects";
 import { ArrowIcon } from "@/components/icons";
 
@@ -105,7 +106,7 @@ export default async function ProjectDetailPage({
       {project.image && (
         <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-2xl border border-border bg-surface">
           <Image
-            src={project.image}
+            src={assetUrl(project.image)}
             alt={project.imageAlt ?? `${project.title} project preview`}
             fill
             sizes="(max-width: 768px) 100vw, 896px"

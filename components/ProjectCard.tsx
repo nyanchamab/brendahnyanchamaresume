@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { assetUrl } from "@/data/site";
 import type { Project } from "@/lib/projects";
 import { ArrowIcon } from "./icons";
 
@@ -13,7 +14,7 @@ export function ProjectCard({ project }: { project: Project }) {
           className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-xl border border-border bg-bg"
         >
           <Image
-            src={project.image}
+            src={assetUrl(project.image)}
             alt={project.imageAlt ?? `${project.title} project preview`}
             fill
             sizes="(min-width: 1024px) 55vw, (min-width: 640px) 80vw, 100vw"
