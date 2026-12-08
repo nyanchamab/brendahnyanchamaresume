@@ -5,13 +5,13 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.role}`,
+    default: `${site.name} · ${site.headline}`,
     template: `%s | ${site.name}`,
   },
   description: site.tagline,
   openGraph: {
     type: "website",
-    title: `${site.name} · ${site.role}`,
+    title: `${site.name} · ${site.headline}`,
     description: site.tagline,
     url: site.url,
     siteName: site.name,
@@ -24,7 +24,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className="h-full antialiased"
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-full bg-bg text-foreground font-sans">
         <a
           href="#main-content"

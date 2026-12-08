@@ -14,8 +14,6 @@ export interface SocialLinks {
 export interface Skill {
   /** Skill name, e.g. "TypeScript". */
   name: string;
-  /** Honest proficiency 0–100, used to fill the animated skill bar. */
-  level: number;
 }
 
 export interface SkillGroup {
@@ -37,15 +35,16 @@ export interface Availability {
 export interface Certification {
   name: string;
   issuer: "AWS" | "Cisco";
-  year: number;
+  year?: number;
 }
 
 export interface ExperienceEntry {
   role: string;
   org: string;
-  /** e.g. "Apr 2026"; use "" when unknown. */
+  location?: string;
+  /** e.g. "April 2026"; use "" when unknown. */
   start: string;
-  /** e.g. "Present" or "Apr 2026"; use "" when unknown. */
+  /** e.g. "Present" or "October 2026"; use "" when unknown. */
   end: string;
   bullets: string[];
 }
@@ -65,9 +64,11 @@ export interface NavItem {
 
 export interface SiteConfig {
   name: string;
-  role: string;
+  headline: string;
+  location: string;
+  phone: string;
   tagline: string;
-  /** One-line intro shown under the name in the sticky sidebar. */
+  /** Short intro shown under the name in the sticky sidebar. */
   intro: string;
   bio: string;
   url: string;
@@ -77,14 +78,16 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: "Brendah Nyanchama",
-  role: "Cloud Support Engineer",
+  name: "Brendah Nyanchama Onsombi",
+  headline: "IT Professional",
+  location: "Nairobi, Kenya",
+  phone: "+254 741 170 937",
   tagline:
-    "Cloud support and IT operations, based in Kenya. Support Engineering intern at AWS, AWS certified (Solutions Architect Associate, Cloud Practitioner and AI Practitioner), with a year in IT operations at Kenya Airways.",
+    "Information Technology graduate with experience in AWS cloud technologies, AI-powered solutions and application development. Skilled in cloud infrastructure, AWS security, CloudFormation and REST API integration, with practical exposure to Amazon Bedrock and enterprise IT operations.",
   intro:
-    "I troubleshoot cloud and IT infrastructure: AWS compute, networking, storage, databases and identity.",
+    "I work across AWS cloud technologies, AI-powered solutions and application development.",
   bio:
-    "I'm an early-career cloud support engineer based in Kenya. Since April 2026 I've been a Support Engineering Intern at Amazon Web Services, troubleshooting customer issues across compute, networking, storage, databases and identity. Before that, from March 2025 to April 2026, I was an IT Operations Associate at Kenya Airways, where I set up monitoring for 12 business-critical applications, monitored the company's network devices over SNMP, and developed internal web apps. I hold the AWS Certified Solutions Architect Associate, Cloud Practitioner and AI Practitioner certifications, as well as Cisco CCNA and CCST Cybersecurity. In 2025 I built HelpEdge, a personal IT service management platform: a Next.js front-end with a Python/FastAPI back-end on Render, and file storage on AWS S3. I graduated from Kenyatta University in 2025 with a BSc in Information Technology.",
+    "Information Technology graduate with experience in AWS cloud technologies, AI-powered solutions and application development. Skilled in cloud infrastructure, AWS security, CloudFormation and REST API integration, with practical exposure to Amazon Bedrock and enterprise IT operations. Holds AWS and Cisco certifications, with a strong interest in cloud architecture, AI engineering and technical consulting.",
   // Real production URL (GitHub Pages). Host is LOWERCASE — GitHub Pages paths
   // are case-sensitive. Repo: brendahnyanchamaresume.
   url: "https://nyanchamab.github.io/brendahnyanchamaresume",
@@ -93,53 +96,74 @@ export const site: SiteConfig = {
   basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
   availability: {
     available: true,
-    label: "Open to cloud support roles",
+    label: "Open to opportunities across cloud, AI, and application development",
   },
   social: {
     email: "nyanchamabrendah3@gmail.com",
     github: "https://github.com/nyanchamab",
-    // TODO: confirm this LinkedIn URL is still current before go-live.
-    linkedin: "https://www.linkedin.com/in/brendah-nyanchama-8823b4251",
+    linkedin: "https://www.linkedin.com/in/brendah-nyanchama-8823b4251/",
   },
 };
 
-// NOTE: skill names are confirmed; the `level` numbers are honest first-pass
-// estimates — TUNE them to numbers you can defend in an interview before go-live.
 export const skills: SkillGroup[] = [
   {
-    heading: "Cloud (AWS)",
+    heading: "Cloud platforms & infrastructure",
     items: [
-      { name: "IAM (users, roles, policies)", level: 75 },
-      { name: "EC2", level: 75 },
-      { name: "S3", level: 75 },
-      { name: "VPC and networking", level: 70 },
-      { name: "CloudWatch (logs, metrics, alarms)", level: 70 },
-      { name: "Lambda", level: 65 },
-      { name: "RDS", level: 65 },
-      { name: "AWS architecture fundamentals", level: 70 },
+      { name: "Amazon EC2" },
+      { name: "Amazon S3" },
+      { name: "Amazon RDS and Aurora" },
+      { name: "AWS IAM" },
+      { name: "Amazon CloudWatch" },
+      { name: "AWS CloudFormation" },
+      { name: "Serverless computing" },
+      { name: "Docker" },
+      { name: "Load balancers" },
     ],
   },
   {
-    heading: "IT operations & networking",
+    heading: "Artificial intelligence",
     items: [
-      { name: "Monitoring and alerting (Zabbix)", level: 80 },
-      { name: "Dashboards (Grafana)", level: 75 },
-      { name: "Network monitoring (SNMP)", level: 70 },
-      { name: "Networking fundamentals (TCP/IP, subnetting, DNS, DHCP)", level: 75 },
-      { name: "Routing and switching concepts", level: 70 },
-      { name: "Network troubleshooting", level: 70 },
-      { name: "Security fundamentals", level: 65 },
-      { name: "Technical documentation (Confluence)", level: 75 },
+      { name: "Amazon Bedrock" },
+      { name: "Foundation models" },
+      { name: "Bedrock Guardrails" },
+      { name: "Prompt engineering" },
+      { name: "Knowledge Bases" },
+      { name: "Retrieval-Augmented Generation (RAG)" },
     ],
   },
   {
-    heading: "Development & foundations",
+    heading: "Cloud security",
     items: [
-      { name: "Internal web app development", level: 65 },
-      { name: "Next.js and TanStack Query", level: 60 },
-      { name: "Linux and shell scripting (Bash)", level: 65 },
-      { name: "Git and GitHub", level: 70 },
-      { name: "HTML and CSS", level: 70 },
+      { name: "AWS IAM" },
+      { name: "Amazon GuardDuty" },
+      { name: "AWS Security Hub" },
+      { name: "AWS CloudTrail" },
+      { name: "Identity and access management" },
+      { name: "Cloud security fundamentals" },
+    ],
+  },
+  {
+    heading: "Monitoring & operations",
+    items: [
+      { name: "Zabbix" },
+      { name: "Grafana" },
+      { name: "Amazon CloudWatch" },
+    ],
+  },
+  {
+    heading: "Development & collaboration",
+    items: [
+      { name: "React.js" },
+      { name: "REST API integration" },
+      { name: "Bash scripting" },
+      { name: "Cron" },
+      { name: "User Acceptance Testing (UAT)" },
+      { name: "Technical documentation" },
+      { name: "Stakeholder communication" },
+      { name: "Requirements analysis" },
+      { name: "Cross-functional collaboration" },
+      { name: "Problem-solving" },
+      { name: "Vendor coordination" },
     ],
   },
 ];
@@ -147,47 +171,44 @@ export const skills: SkillGroup[] = [
 // Count-up stats intentionally EMPTY — hidden for this cloud-support portfolio.
 export const stats: Stat[] = [] as Stat[];
 
-// Certifications — AWS first. No personal Credly/verification links (privacy);
-// the UI shows an in-theme provider badge by issuer instead.
+// Certification years are omitted because the current CV does not list them.
 export const certifications: Certification[] = [
-  { name: "AWS Certified Solutions Architect, Associate", issuer: "AWS", year: 2026 },
-  { name: "AWS Certified Cloud Practitioner", issuer: "AWS", year: 2026 },
-  { name: "AWS Certified AI Practitioner", issuer: "AWS", year: 2026 },
-  { name: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco", year: 2024 },
-  { name: "Cisco Certified Support Technician (CCST) Cybersecurity", issuer: "Cisco", year: 2025 },
+  { name: "AWS Certified Solutions Architect – Associate", issuer: "AWS" },
+  { name: "AWS Certified Cloud Practitioner", issuer: "AWS" },
+  { name: "AWS Certified AI Practitioner", issuer: "AWS" },
+  { name: "AWS Certified Generative AI Developer - Professional", issuer: "AWS" },
+  { name: "Cisco Certified Network Associate (CCNA)", issuer: "Cisco" },
+  { name: "Cisco Certified Support Technician (CCST)", issuer: "Cisco" },
 ];
 
-// Experience — newest first. AWS bullet kept GENERAL (no customers/internal
-// tools/metrics). MGCI dates unknown — left empty; do NOT invent dates.
+// Experience — newest first.
 export const experience: ExperienceEntry[] = [
   {
-    role: "Support Engineering Intern",
-    org: "Amazon Web Services",
-    start: "Apr 2026",
-    end: "Present",
+    role: "Cloud Support Engineering Associate",
+    org: "AWS",
+    location: "Nairobi, Kenya",
+    start: "April 2026",
+    end: "October 2026",
     bullets: [
-      "Troubleshoot customer issues across AWS compute, networking, storage, databases and identity (EC2, VPC, S3, RDS, Lambda, IAM, CloudWatch), finding the root cause and documenting it clearly before escalating.",
+      "Contributed to a six-person team developing Cost Spike Narrator, an AI-powered solution using Amazon Bedrock foundation models to identify AWS billing anomalies and explain cost irregularities in plain language for non-technical stakeholders.",
+      "Used AWS CloudFormation to provision the project's cloud environment and developed Amazon QuickSight dashboards to analyse and report on project errors and failures.",
+      "Collaborated with a cross-region team developing AI assistants using Amazon Bedrock, applying Bedrock Guardrails to support responsible AI interactions through sensitive-information filtering, content controls and restricted-topic filtering.",
+      "Used Amazon GuardDuty, AWS Security Hub and AWS CloudTrail in internal test labs to investigate security findings, review account activity and assess AWS resources against security and compliance requirements.",
+      "Deployed workloads on EC2 in internal test projects, and documented troubleshooting findings from AWS labs as reusable technical procedures.",
     ],
   },
   {
     role: "IT Operations Associate",
     org: "Kenya Airways",
-    start: "Mar 2025",
-    end: "Apr 2026",
+    location: "Nairobi, Kenya",
+    start: "June 2025",
+    end: "April 2026",
     bullets: [
-      "Set up automated monitoring in Zabbix for 12 business-critical applications and built Grafana dashboards, giving the operations team a live view of system health so problems were spotted and escalated sooner.",
-      "Monitored LAN/WAN network devices over SNMP in Zabbix so the network team was alerted when a device or link had a problem.",
-      "Developed internal web applications.",
-      "Documented systems, configurations and change procedures in Confluence.",
-    ],
-  },
-  {
-    role: "Member",
-    org: "Microsoft Global Community Initiative (MGCI), Kisii region",
-    start: "2026",
-    end: "Present",
-    bullets: [
-      "Help young people in the Kisii region get hands-on experience with Microsoft tools and services.",
+      "Configured severity-based Zabbix alerting across 12 Tier 1 business applications and integrated Grafana dashboards, establishing centralised monitoring and improving visibility into application availability, infrastructure health and incident escalation.",
+      "Developed the React.js frontend of an internal Performance Management System as part of an eight-developer team, integrating REST APIs and contributing to feature reviews and User Acceptance Testing (UAT).",
+      "Collaborated with business analysts and developers to review and refine requirements, identify gaps and coordinate clarification before feature development.",
+      "Supported business-critical enterprise applications, including flight management systems and SAP, by monitoring service health, investigating application and connectivity issues, documenting technical findings and coordinating escalations with vendors.",
+      "Developed Bash scripts and scheduled them using cron to detect failed task executions, supporting proactive issue identification and reducing reliance on manual checks.",
     ],
   },
 ];
@@ -195,16 +216,18 @@ export const experience: ExperienceEntry[] = [
 export const education: EducationEntry = {
   degree: "BSc Information Technology",
   institution: "Kenyatta University",
-  start: "2021",
-  end: "2025",
+  start: "September 2021",
+  end: "December 2025",
+  note: "Second Class Honours, Upper Division",
 };
 
-// In-page section anchors for the scroll-spy nav. "All projects" is a route.
+// Resume section anchors and the route to the full project archive.
 export const nav: NavItem[] = [
-  { label: "About", href: "#about" },
+  { label: "Professional summary", href: "#about" },
+  { label: "Professional experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
+  { label: "Education", href: "#education" },
   { label: "Certifications", href: "#certifications" },
   { label: "Contact", href: "#contact" },
   { label: "All projects", href: "/projects" },

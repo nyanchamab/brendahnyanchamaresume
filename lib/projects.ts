@@ -13,11 +13,13 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
-  date: string;
+  date?: string;
   tags: string[];
   featured: boolean;
   repo?: string;
   demo?: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface ProjectWithContent extends Project {
@@ -50,7 +52,8 @@ function parseFrontmatter(
 ): Project {
   const title = requireString(data.title, file, "title");
   const description = requireString(data.description, file, "description");
-  const date = requireString(data.date, file, "date");
+  const date =
+    data.date === undefined ? undefined : requireString(data.date, file, "date");
 
   let tags: string[] = [];
   if (data.tags !== undefined) {
@@ -72,10 +75,25 @@ function parseFrontmatter(
     featured = data.featured;
   }
 
-  const project: Project = { slug, title, description, date, tags, featured };
+  const project: Project = { slug, title, description, tags, featured };
+  if (date !== undefined) project.date = date;
 
   if (data.repo !== undefined) project.repo = requireString(data.repo, file, "repo");
   if (data.demo !== undefined) project.demo = requireString(data.demo, file, "demo");
+  if (data.image !== undefined) {
+    const image = requireString(data.image, file, "image");
+    if (!image.startsWith("/projects/") || image.split("/").includes("..")) {
+      throw new Error(
+        `Invalid project frontmatter in "${file}": field "image" must reference a local file under "/projects/".`
+      );
+    }
+    project.image = image;
+    project.imageAlt = requireString(data.imageAlt, file, "imageAlt");
+  } else if (data.imageAlt !== undefined) {
+    throw new Error(
+      `Invalid project frontmatter in "${file}": field "imageAlt" requires an "image".`
+    );
+  }
 
   return project;
 }
@@ -118,7 +136,8 @@ export async function getAllProjects(): Promise<Project[]> {
     })
   );
   return projects.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+    (a, b) =>
+      new Date(b.date ?? 0).getTime() - new Date(a.date ?? 0).getTime()
   );
 }
 

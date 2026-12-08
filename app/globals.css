@@ -1,63 +1,38 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* ── Design system ───────────────────────────────────────────────────────
-   Dark navy base + a single teal accent. These token values are FINAL.
-   Tailwind v4 @theme tokens produce utilities like bg-bg, text-foreground,
-   text-accent, border-border, etc. The site is DARK by default. */
+/* ── Resume design system ──────────────────────────────────────────────── */
 @theme {
-  --color-bg: #0b1221;
-  --color-surface: #111a2e;
-  --color-surface-2: #16213a;
-  --color-foreground: #e6edf6;
-  --color-muted: #94a3b8;
-  --color-faint: #64748b;
-  --color-accent: #5eead4;
-  --color-accent-strong: #2dd4bf;
-  --color-accent-contrast: #04231f;
-  --color-border: #233049;
+  --color-bg: #0c171b;
+  --color-surface: #132328;
+  --color-surface-2: #1b2d32;
+  --color-foreground: #e2eeed;
+  --color-muted: #a4b7b7;
+  --color-faint: #82999a;
+  --color-accent: #79d6c3;
+  --color-accent-strong: #55c2ab;
+  --color-accent-contrast: #0c171b;
+  --color-border: #294044;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji",
     sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
     "Liberation Mono", monospace;
+  --font-serif: Georgia, "Times New Roman", serif;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background-color: var(--color-bg);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgb(33 82 79 / 18%), transparent 42rem),
+    var(--color-bg);
   color: var(--color-foreground);
   font-family: var(--font-sans);
-}
-
-/* ── Decorative textures (static-export-safe, no images) ─────────────────── */
-/* Soft accent-tinted glow behind the hero. */
-.hero-texture {
-  background: radial-gradient(
-    55% 70% at 85% 0%,
-    color-mix(in srgb, var(--color-accent) 13%, transparent),
-    transparent 70%
-  );
-}
-
-/* Faint technical grid, used behind project-card previews. */
-.bg-grid {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--color-border) 55%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--color-border) 55%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 22px 22px;
 }
 
 /* Visible accent focus ring for keyboard users. */
@@ -67,23 +42,12 @@ body {
   border-radius: 2px;
 }
 
-/* ── Signature "available" pulse ─────────────────────────────────────────── */
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.9);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 30%, var(--color-bg));
+  color: var(--color-foreground);
 }
 
-/* ── Markdown (prose) tuning for dark surfaces ───────────────────────────── */
+/* ── Markdown (prose) tuning for the light paper palette ───────────────── */
 .prose {
   --tw-prose-body: var(--color-muted);
   --tw-prose-headings: var(--color-foreground);
@@ -153,7 +117,7 @@ body {
 .hljs-meta,
 .hljs-built_in,
 .hljs-variable {
-  color: #e2b36a;
+  color: #805515;
 }
 .hljs-emphasis {
   font-style: italic;

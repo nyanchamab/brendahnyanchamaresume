@@ -12,6 +12,8 @@ tags:
   - AWS S3
 featured: true
 demo: https://helpedge.vercel.app
+image: /projects/helpedge-preview.webp
+imageAlt: HelpEdge sign-in screen beside its work-management and dashboard preview
 ---
 
 <!--

@@ -1,23 +1,25 @@
 import type { Certification } from "@/data/site";
-import { ProviderBadge } from "./ProviderBadge";
 
-/**
- * A certification card reusing the project-card surface treatment. Shows an
- * original in-theme provider monogram (decorative), the cert name, the issuer
- * as visible text, and the year in mono/muted. No links.
- */
+/** Certification row with a compact issuer badge and optional completion year. */
 export function CertCard({ cert }: { cert: Certification }) {
   return (
-    <article className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_12px_40px_-12px_var(--color-accent-strong)] motion-reduce:hover:translate-y-0">
-      <ProviderBadge issuer={cert.issuer} />
-      <div className="min-w-0">
+    <article className="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden="true"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent/10 font-mono text-xs font-bold text-accent"
+        >
+          {cert.issuer}
+        </span>
         <h3 className="text-sm font-semibold leading-snug text-foreground">
           {cert.name}
         </h3>
-        <p className="mt-1.5 font-mono text-xs text-muted">
-          {cert.issuer} · {cert.year}
-        </p>
       </div>
+      {cert.year !== undefined && (
+        <p className="shrink-0 pl-[3.25rem] text-sm text-muted sm:pl-0">
+          {cert.year}
+        </p>
+      )}
     </article>
   );
 }

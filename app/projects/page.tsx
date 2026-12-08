@@ -13,23 +13,23 @@ export default async function ProjectsPage() {
   const projects = await getAllProjects();
 
   return (
-    <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 lg:py-24">
+    <div className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12 lg:px-10 lg:py-16">
       <Link
         href="/"
-        className="group inline-flex items-center gap-2 text-sm text-faint transition-colors hover:text-accent"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted underline decoration-border underline-offset-4 hover:text-accent hover:decoration-accent"
       >
-        <ArrowIcon className="h-4 w-4 rotate-[225deg] transition-transform duration-300 group-hover:-translate-x-1 motion-reduce:transform-none" />
+        <ArrowIcon className="h-4 w-4 rotate-[225deg]" />
         Back home
       </Link>
 
       <header className="mt-8">
-        <p className="font-mono text-sm text-accent">Projects</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted">Project archive</p>
+        <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
           All projects
         </h1>
       </header>
 
-      <div className="mt-10">
+      <div className="mt-6 border-t border-border">
         <ProjectFilter projects={projects} />
       </div>
     </div>

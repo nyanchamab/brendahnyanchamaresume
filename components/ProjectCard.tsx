@@ -1,45 +1,95 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Project } from "@/lib/projects";
 import { ArrowIcon } from "./icons";
-import { ProjectCover } from "./ProjectCover";
 
-/**
- * A project card: a small app-preview cover on top, then a dark surface body
- * with an accent-glow hover elevation and a signature arrow-nudge on the title
- * link. All motion sits behind prefers-reduced-motion via the global reset.
- */
+/** A project card with clear context, technologies, and next steps. */
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group relative overflow-hidden rounded-xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_12px_40px_-12px_var(--color-accent-strong)] motion-reduce:hover:translate-y-0">
-      <ProjectCover project={project} />
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-base font-semibold text-foreground">
-            <Link
-              href={`/projects/${project.slug}`}
-              className="before:absolute before:inset-0 before:content-[''] group-hover:text-accent"
-            >
-              {project.title}
-            </Link>
-          </h3>
-          <ArrowIcon className="h-4 w-4 shrink-0 text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transform-none" />
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-muted">
-          {project.description}
-        </p>
-        {project.tags.length > 0 && (
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border border-border px-2.5 py-0.5 font-mono text-xs text-muted"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
+    <article className="rounded-2xl border border-border bg-surface p-5 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-md sm:p-6">
+      {project.image && (
+        <Link
+          href={`/projects/${project.slug}`}
+          className="group relative mb-5 block aspect-[16/9] overflow-hidden rounded-xl border border-border bg-bg"
+        >
+          <Image
+            src={project.image}
+            alt={project.imageAlt ?? `${project.title} project preview`}
+            fill
+            sizes="(min-width: 1024px) 55vw, (min-width: 640px) 80vw, 100vw"
+            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        </Link>
+      )}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h3 className="text-base font-semibold text-foreground">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="transition-colors hover:text-accent"
+          >
+            {project.title}
+          </Link>
+        </h3>
+        {project.date && (
+          <time
+            dateTime={project.date}
+            className="rounded-full bg-bg px-3 py-1 font-mono text-xs text-faint"
+          >
+            {project.date.slice(0, 4)}
+          </time>
         )}
       </div>
+      <p className="mt-3 max-w-3xl text-sm leading-6 text-muted">
+        {project.description}
+      </p>
+      {project.tags.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+          {project.tags.map((tag) => (
+            <li
+              key={tag}
+              className="rounded-full bg-bg px-3 py-1 text-xs font-medium text-muted"
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      )}
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 border-t border-border pt-3">
+        <li>
+          <Link
+            href={`/projects/${project.slug}`}
+            className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
+          >
+            Project details <ArrowIcon className="h-3.5 w-3.5" />
+          </Link>
+        </li>
+        {project.demo && (
+          <li>
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} live demo (opens in a new tab)`}
+              className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
+            >
+              Live demo <ArrowIcon className="h-3.5 w-3.5" />
+            </a>
+          </li>
+        )}
+        {project.repo && (
+          <li>
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} source repository (opens in a new tab)`}
+              className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-accent underline decoration-border underline-offset-4 hover:decoration-accent"
+            >
+              Source code <ArrowIcon className="h-3.5 w-3.5" />
+            </a>
+          </li>
+        )}
+      </ul>
     </article>
   );
 }

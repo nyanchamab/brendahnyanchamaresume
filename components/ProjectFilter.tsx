@@ -5,7 +5,7 @@ import type { Project } from "@/lib/projects";
 import { ProjectCard } from "./ProjectCard";
 
 /**
- * Client-side tag filter for the All-projects grid. Runs entirely in the
+ * Client-side tag filter for the All-projects list. Runs entirely in the
  * browser (static-export-safe): it derives the tag list from the projects it
  * is given, and filters on the selected tag. "All" shows everything.
  */
@@ -57,11 +57,13 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <ul className="divide-y divide-border">
         {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+          <li key={project.slug}>
+            <ProjectCard project={project} />
+          </li>
         ))}
-      </div>
+      </ul>
 
       {visible.length === 0 && (
         <p className="text-sm text-muted">No projects with this tag yet.</p>
